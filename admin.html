@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>VAJRA Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a class="logo" href="index.html">VAJR<b>A</b></a>
+      <nav>
+        <a href="index.html" target="_blank">View site</a>
+        <a href="#" id="logout" hidden>Log out</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- 1. LOGIN BOX -->
+    <section class="panel" id="loginBox" hidden>
+      <h2>Admin login</h2>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input id="email" type="email" required>
+        <label for="pass">Password</label>
+        <input id="pass" type="password" required>
+        <button class="btn" type="submit">Log in</button>
+        <p class="err" id="loginErr"></p>
+      </form>
+    </section>
+
+    <!-- Login pachhi matra dekhine bhag -->
+    <div id="app" hidden>
+
+      <!-- 2. WATCH ADD / EDIT FORM -->
+      <section class="panel">
+        <h2 id="formTitle">Add new watch</h2>
+        <form id="watchForm">
+          <div class="form">
+            <div><label for="f-name">Watch name *</label><input id="f-name" required placeholder="Sakela 001"></div>
+            <div><label for="f-collection">Collection *</label><input id="f-collection" required placeholder="Rai"></div>
+            <div><label for="f-edition">Edition</label><input id="f-edition" placeholder="Limited, 100 pieces"></div>
+            <div><label for="f-price">Price (Rs.)</label><input id="f-price" type="number" min="0"></div>
+            <div><label for="f-status">Status</label>
+              <select id="f-status">
+                <option value="available">Available</option>
+                <option value="coming">Coming soon</option>
+                <option value="sold">Sold out</option>
+              </select>
+            </div>
+            <div class="check"><input id="f-published" type="checkbox" checked><label for="f-published">Show on homepage</label></div>
+            <div class="full"><label for="f-story">Story / description</label><textarea id="f-story"></textarea></div>
+          </div>
+
+          <h3>Specifications</h3>
+          <div class="form" id="specFields"></div>
+
+          <label for="f-extra">Other specifications (euta line ma euta — Label: Value)</label>
+          <textarea id="f-extra" placeholder="Lume: Super-LumiNova"></textarea>
+
+          <h3>Photos</h3>
+          <label for="f-url">Photo link (https://…)</label>
+          <div class="row-input">
+            <input id="f-url" type="url">
+            <button class="btn ghost" type="button" id="addUrl">Add</button>
+          </div>
+          <div class="imgs" id="imgs"></div>
+
+          <div class="actions">
+            <button class="btn" type="submit" id="saveBtn">Save watch</button>
+            <button class="btn ghost" type="button" id="cancelBtn" hidden>Cancel edit</button>
+          </div>
+          <p class="status" id="saveMsg"></p>
+        </form>
+      </section>
+
+      <!-- 3. SABAI WATCH KO LIST -->
+      <section class="panel">
+        <h2>All watches</h2>
+        <div id="list">Loading…</div>
+      </section>
+
+    </div>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
